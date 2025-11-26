@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meus Projetos – Wesley</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.2);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.9);
+      --blur: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.17), transparent 60%);
+      top: -120px;
+      right: -90px;
+      pointer-events: none;
+      filter: blur(3px);
+      opacity: 0.8;
+      z-index: -2;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.16), transparent 60%);
+      bottom: -120px;
+      left: -90px;
+      pointer-events: none;
+      filter: blur(4px);
+      opacity: 0.85;
+      z-index: -2;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.18), transparent 55%),
+                  linear-gradient(135deg, #020617, #020617 40%, #030712);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(var(--blur));
+      padding: 28px 22px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 32px 32px 30px;
+      }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        120deg,
+        rgba(148, 163, 184, 0.06),
+        transparent 30%,
+        transparent 70%,
+        rgba(148, 163, 184, 0.06)
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent 60%);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #16a34a);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+    }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(120deg, #6366f1, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 26px;
+      }
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.4;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #e5e7eb;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tagline-badge {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.3), rgba(30, 64, 175, 0.9));
+      border: 1px solid rgba(129, 140, 248, 0.8);
+    }
+
+    .tagline-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      opacity: 0.7;
+    }
+
+    .grid {
+      margin-top: 14px;
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .project-btn {
+      position: relative;
+      display: block;
+      padding: 16px 15px;
+      border-radius: 20px;
+      text-decoration: none;
+      background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.6), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      overflow: hidden;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out, background 0.16s ease-out;
+    }
+
+    .project-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .project-btn:hover {
+      transform: translateY(-3px) translateZ(0);
+      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.95);
+      border-color: rgba(129, 140, 248, 0.9);
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.85), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(15, 23, 42, 1), rgba(15, 23, 42, 1));
+    }
+
+    .project-btn:hover::before {
+      opacity: 0.8;
+    }
+
+    .project-btn:active {
+      transform: translateY(-1px) scale(0.99);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.9);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .project-chip {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .project-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      flex-shrink: 0;
+    }
+
+    .project-desc {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .project-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #9ca3af;
+      opacity: 0.9;
+    }
+
+    .project-type {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .project-tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    footer {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      color: #9ca3af;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 640px) {
+      footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-left span {
+      color: #e5e7eb;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.92);
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb"></div>
+  <div class="glow-orb-2"></div>
+
+  <div class="wrapper">
+    <main class="card">
+      <div class="card-inner">
+        <header>
+          <div class="title-block">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <span>Portfólio de projetos</span>
+            </div>
+            <h1>
+              Central de links de
+              <span class="highlight">Wesley</span>
+            </h1>
+            <p class="subtitle">
+              Todos os meus projetos em um lugar só. Clique em um cartão para abrir o site correspondente em uma nova aba.
+            </p>
+          </div>
+          <div class="tagline">
+            <span class="tagline-badge">ONLINE</span>
+            <span class="tagline-dot"></span>
+            <span>Experimente, navegue e conheça meus trabalhos.</span>
+          </div>
+        </header>
+
+        <section class="grid" aria-label="Lista de projetos">
+          <!-- Locadora / Pizzaria Halloween -->
+          <a class="project-btn" href="https://lightning133.github.io/pizzaria-hallowen/" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                🍕 Locadora / Pizzaria Halloween
+                <span class="project-chip">Destaque</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Um site temático com clima de Halloween, ideal para uma locadora ou pizzaria com identidade misteriosa e divertida.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Landing page</span>
+              <span class="project-tag">Tema sombrio</span>
+            </div>
+          </a>
+
+          <!-- Cafeteria -->
+          <a class="project-btn" href="https://lightning133.github.io/cafeteria/" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                ☕ Cafeteria
+                <span class="project-chip">Site</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Um ambiente digital aconchegante para uma cafeteria, com foco em apresentação de produtos e boas-vindas ao cliente.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Comércio local</span>
+              <span class="project-tag">Cardápio & ambiente</span>
+            </div>
+          </a>
+
+          <!-- Meu Projetos 1 -->
+          <a class="project-btn" href="https://lightning133.github.io/meu-projetos1/" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                📂 Meus Projetos – Versão 1
+                <span class="project-chip">Hub</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Primeira coleção de páginas e exercícios, mostrando sua evolução inicial em HTML, CSS e layouts responsivos.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Portfólio</span>
+              <span class="project-tag">Estudos</span>
+            </div>
+          </a>
+
+          <!-- Barbearia -->
+          <a class="project-btn" href="https://lightning133.github.io/barbearia/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                💈 Barbearia
+                <span class="project-chip">Negócio</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Site elegante para barbearia com foco em estilo, atendimento e apresentação de serviços e cortes.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Serviços</span>
+              <span class="project-tag">Barbearia moderna</span>
+            </div>
+          </a>
+
+          <!-- Meu Projetos (principal) -->
+          <a class="project-btn" href="https://lightning133.github.io/meu-projetos/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                🧭 Meus Projetos – Principal
+                <span class="project-chip">Coleção</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Hub central com vários trabalhos e experimentos de front-end reunidos em um só lugar.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Portfólio</span>
+              <span class="project-tag">Multi-projetos</span>
+            </div>
+          </a>
+
+          <!-- Códigos -->
+          <a class="project-btn" href="https://lightning133.github.io/c%C3%B3digos/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                💻 Códigos
+                <span class="project-chip">Dev</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Espaço dedicado para testes de código, componentes, trechos de HTML, CSS e JavaScript.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Laboratório</span>
+              <span class="project-tag">Snippets</span>
+            </div>
+          </a>
+
+          <!-- Transportadora Arapa -->
+          <a class="project-btn" href="https://lightning133.github.io/TRANSPORTADORA-ARAPA/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                🚚 Transportadora Arapa
+                <span class="project-chip">Empresarial</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Página profissional para uma transportadora, com foco em logística, confiança e atendimento ao cliente.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Serviços</span>
+              <span class="project-tag">Transporte</span>
+            </div>
+          </a>
+
+          <!-- Lanchonete Escolar -->
+          <a class="project-btn" href="https://lightning133.github.io/lanchonete-escolar/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                🍔 Lanchonete Escolar
+                <span class="project-chip">Criativo</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Site divertido para lanchonete de escola, com cardápio simples e visual jovem.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Comida</span>
+              <span class="project-tag">Escolar</span>
+            </div>
+          </a>
+
+          <!-- Estadoo -->
+          <a class="project-btn" href="https://lightning133.github.io/estadoo/?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                📰 Estadoo
+                <span class="project-chip">Notícias</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Layout inspirado em portais de notícias, perfeito para treinar textos, cards e organização de conteúdo.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Portal</span>
+              <span class="project-tag">Jornal</span>
+            </div>
+          </a>
+
+          <!-- Meu Site Pessoal -->
+          <a class="project-btn" href="https://lightning133.github.io/meu-site/index.html?authuser=0" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-name">
+                🌐 Meu Site Pessoal
+                <span class="project-chip">Sobre mim</span>
+              </div>
+              <div class="project-arrow">↗</div>
+            </div>
+            <p class="project-desc">
+              Seu site pessoal: espaço para se apresentar, falar quem você é e mostrar seus principais trabalhos.
+            </p>
+            <div class="project-meta">
+              <span class="project-type">Pessoal</span>
+              <span class="project-tag">Portfólio</span>
+            </div>
+          </a>
+        </section>
+
+        <footer>
+          <div class="footer-left">
+            <span>Feito por</span> <span>Wesley</span> <span>• Front-end em construção 🚀</span>
+          </div>
+          <div class="footer-right">
+            <div class="footer-pill">Clique em qualquer cartão para abrir o site</div>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
